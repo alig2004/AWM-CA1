@@ -33,10 +33,12 @@ L.control.layers(baseLayers).addTo(map);
 
 // Data layers
 let museumsLayer = L.layerGroup().addTo(map);
+let regionsLayer = L.layerGroup().addTo(map);
 console.log('Data layers initialized');
 
 // Current data
 let currentMuseums = [];
+let currentRegions = [];
 
 
 //following functions are all related to nearby api
@@ -120,6 +122,7 @@ function clearProximityResults(map) {
     document.getElementById('nearby-results').replaceChildren();
 }
 
+
 // Utility functions
 function showLoading(show) {
     const loading = document.getElementById('loading');
@@ -142,14 +145,29 @@ function getMuseumColor(museumType) {
     return colors[museumType] || '#95a5a6';
 }
 
-function showFeatureInfo(properties) {
+function getRegionColor(density) {
+    if (density > 500) return '#540707';
+    if (density > 200) return '#7b0909';
+    if (density > 100) return '#9c0d0d';
+    if (density > 50) return '#d41616';
+    return '#ff1717';
+}
+
+function showFeatureInfo(properties, type) {
     const info = document.getElementById('feature-info');
     if (!info) return;
 
     let content = `<strong>${properties.name || 'Unknown'}</strong><br>`;
-    content += `Visitors: ${(properties.visitors || 0).toLocaleString()}<br>`;
-    content += `Type: ${properties.museum_type || 'Unknown'}`;
-
+    if (type == 'museum') {
+        content += `Visitors: ${(properties.visitors || 0).toLocaleString()}<br>`;
+        content += `Type: ${properties.museum_type || 'Unknown'}`;
+    }
+    else {
+        content += `Population: ${(properties.total_population || 0).toLocaleString()}<br>`;
+        content += `Area: ${(properties.area_km2 || 0).toLocaleString()}<br>`;
+        content += `Type: ${properties.region_type || 'Unknown'}`;
+    }
+    
     info.innerHTML = content;
     info.style.display = 'block';
 }
@@ -305,6 +323,100 @@ function displayMuseums(museums) {
     console.log(` Successfully displayed ${displayed} museums`);
 }
 
+// Display functions - all museums
+function displayRegions(regions) {
+    console.log('Displaying museums:', regions.length);
+    regionsLayer.clearLayers();
+
+    if (!Array.isArray(regions)) {
+        console.warn('Regions data is not an array:', regions);
+        return;
+    }
+
+    let displayed = 0;
+
+    regions.forEach((region, index) => {
+        try {
+            let geometry = null;
+            let props = null;
+
+            // Handle GeoJSON format
+            if (region.geometry && region.properties) {
+                geometry = region.geometry;
+                props = region.properties;
+            }
+            else if (region.geometry && region.name) {
+                geometry = region.geometry;
+                props = region;
+            }
+
+            //skip if geometry is a PostGIS strings (regions are more complex to parse)
+            if (!geometry || typeof geometry === 'string') {
+                console.warn(`Skipping region with PostGIS string geometry ${index}:`, region);
+                return;
+            }
+
+            if (!geometry.coordinates) {
+                console.warn(`Invalid geometry for museum ${index}:`, region);
+                return;
+            }
+
+            if (!props || !props.name) {
+                console.warn(`Invalid properties for museum ${index}:`, museum);
+                return;
+            }
+
+            //create GeoJSON feature
+            const geoJsonFeature = {
+                type: 'Feature',
+                geometry: geometry,
+                properties: props
+            };
+
+            const layer = L.geoJSON(geoJsonFeature, {
+                style: {
+                    fillColor: getRegionColor(props.population_density || 0),
+                    weight: 1,
+                    opacity: 1,
+                    color: '#666666',
+                    fillOpacity: 0.5
+                }
+            });
+
+            // Add popup
+            const popupContent = `
+                <div>
+                    <h6>${props.name}, ${props.country || 'Unknown'}</h6>
+                    <p><strong>Type:</strong> ${props.region_type || 'Unknown'}</p>
+                    <p><strong>Area:</strong> ${props.area_km2 || 'Unknown'}km²</p>
+                    <p><strong>Total population:</strong> ${props.total_population || 'Unknown'}</p>
+                    <p><strong>Population density:</strong> ${props.population_density || 'Unknown'} people/km²</p>
+                    <div>
+                        <h6>Land usage:</h6>
+                        <p>&emsp<strong>Agricultural:</strong> ${props.agricultural_area_pct}%</p>
+                        <p>&emsp<strong>Forest:</strong> ${props.forest_area_pct}%</p>
+                        <p>&emsp<strong>Urban:</strong> ${props.urban_area_pct}%</p>
+                    </div>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+
+            // Add event listeners
+            marker.on('mouseover', () => showFeatureInfo(props));
+            marker.on('mouseout', hideFeatureInfo);
+
+            regionsLayer.addLayer(marker);
+            displayed++;
+
+        } catch (error) {
+            console.error(`Error displaying region ${index}:`, error, region);
+        }
+    });
+
+    console.log(` Successfully displayed ${displayed} regions`);
+}
+
 
 // Update summary
 function updateResultsSummary() {
@@ -422,6 +534,19 @@ function toggleMuseumsLayer() {
     }
 }
 
+function toggleRegionsLayer() {
+    const checkbox = document.getElementById('show-regions');
+    if (checkbox && checkbox.checked) {
+        if (!map.hasLayer(regionsLayer)) {
+            map.addLayer(regionsLayer);
+        }
+    } else {
+        if (map.hasLayer(regionsLayer)) {
+            map.removeLayer(regionsLayer);
+        }
+    }
+}
+
 
 // Initial data loading
 async function loadInitialData() {
@@ -451,7 +576,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const elements = {
         'apply-filters': applyFilters,
         'clear-filters': clearFilters,
-        'show-museums': toggleMuseumsLayer
+        'show-museums': toggleMuseumsLayer,
+        'show-regions': toggleRegionsLayer,
     };
 
     Object.entries(elements).forEach(([id, handler]) => {

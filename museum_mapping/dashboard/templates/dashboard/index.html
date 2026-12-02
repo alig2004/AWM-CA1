@@ -10,7 +10,8 @@
             <div class="control-panel">
                 <h5>Data Overview</h5>
                 <div class="stats-card">
-                    <h6>Total Museums: <span id="total-museums">{{ total_museums }}</h6>
+                    <h6>Total Museums: <span id="total_museums">{{ total_museums }}</h6>
+                    <h6>Total Regions: <span id="total_regions">{{total_regions }}</span></h6>
                     <h6>Total Cities: <span id="total_cities">{{ total_cities }}</h6>
                     <h6>Total Countries: <span id="total_countries">{{ total_countries }}</h6>
                 </div>
@@ -20,6 +21,10 @@
                     <div class="layer-toggle">
                         <input type="checkbox" id="show-museums" checked>
                         <label for="show-museums">Show All Museums</label>
+                    </div>
+                    <div class="layer-toggle">
+                        <input type="checkbox" id="show-regions" checked>
+                        <label for="show-regions">Show All Regions</label>
                     </div>
                 </div>
 
