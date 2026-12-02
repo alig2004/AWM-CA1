@@ -2,7 +2,7 @@ from django.contrib.gis.db import models
 from django.contrib.gis.geos import GEOSGeometry
 from django.core.validators import MinValueValidator, MaxValueValidator
 
-class Regions(models.Model):
+class Region(models.Model):
     REGION_TYPE_CHOICE = [
         ("country", "Country"),
         ("state", "State/Province"),

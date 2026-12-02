@@ -25,10 +25,6 @@ class MuseumFilter(filters.FilterSet):
     # Multiple choice filters
     museum_type = filters.MultipleChoiceFilter(choices=Museum._meta.get_field('museum_type').choices)
 
-    # Custom method filters
-    #large_museums = filters.BooleanFilter(method='filter_large_museums')
-    #free = filters.BooleanFilter(method='filter_free_museums')
-
     class Meta:
         model = Museum
         fields = {
@@ -36,16 +32,36 @@ class MuseumFilter(filters.FilterSet):
             'elevation': ['gte', 'lte'],
         }
 
-    """
-    def filter_large_museums(self, queryset, name, value):
-        """"""Filter for museums with visitors > 150,000 """"""
-        if value:
-            return queryset.filter(visitors__gte=150000)
-        return queryset
 
-    def filter_free_museums(self, queryset, value):
-        """"""Filter for museums with admission = 0 """"""
-        if value:
-            return queryset.filter(admission__lte=0.0)
-        return queryset
-    """
+class RegionFilter(filters.FilterSet):
+    #population filters
+    population_min = filters.NumberFilter(field_name="total_population", lookup_expr='gte')
+    population_max = filters.NumberFilter(field_name="total_population", lookup_expr='lte')
+    population_range = filters.RangeFilter(field_name="total_population")
+
+    #population density filters
+    density_min = filters.NumberFilter(field_name="population_density", lookup_expr='gte')
+    density_max = filters.NumberFilter(field_name="population_density", lookup_expr='lte')
+
+    #area filters
+    area_min = filters.NumberFilter(field_name="area_km2", lookup_expr='gte')
+    area_max = filters.NumberFilter(field_name="area_km2", lookup_expr='lte')
+    area_range = filters.RangeFilter(field_name="area_km2")
+
+    #land use filters - filtering by minimum percentage in region
+    agri_min = filters.NumberFilter(field_name="agricultural_area_pct", lookup_expr='gte') 
+    forest_min = filters.NumberFilter(field_name="forest_area_pct", lookup_expr='gte')
+    urban_min = filters.NumberFilter(field_name="urban_area_pct", lookup_expr='gte')
+    
+    #admin filters
+    region_type = filters.MultipleChoiceFilter(choices=Region._meta.get_field('region_type').choices)
+    admin_level = filters.NumberFilter()
+    country = filters.CharFilter(lookup_expr='icontains')
+
+    class Meta:
+        model = Region
+        fields = {
+            'name': ['icontains', 'istartswith'],
+        }
+
+    
