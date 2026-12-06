@@ -1,6 +1,7 @@
 import django_filters
 from django_filters import rest_framework as filters
 from museums.models import Museum
+from regions.models import Region
 
 class MuseumFilter(filters.FilterSet):
     # visitors filters

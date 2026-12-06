@@ -16,7 +16,7 @@ class EuropeanMuseumAPITester:
             print(f"Server accessible: HTTP {response.status_code}")
             return True
         except requests.exceptions.RequestException as e:
-            print(f"Server inaccessible: {e}")
+            print(f"Server not inaccessible: {e}")
             return False
 
 
@@ -100,36 +100,48 @@ class EuropeanMuseumAPITester:
             print(f"Unexpected error: {e}")
             return False
 
+    def test_regions_endpoint(self):
+        """Test regions API endpoint"""
+        print("\nTesting Regions Endpoint...")
 
-    #not sure if i need this yet
-    """
-    def test_statistics_endpoints(self):
-        #Test statistics endpoints
-        print("\nTesting Statistics Endpoints...")
+        try:
+            response = self.session.get(f'{self.base_url}/api/regions/')
+            print(f"Status Code: {response.status_code}")
 
-        endpoints = [
-            '/api/cities/statistics/'
-        ]
+            if response.status_code != 200:
+                print(f" Expected 200, got {response.status_code}")
+                print(f"Response: {response.text[:500]}")
+                return False
 
-        success = True
-        for endpoint in endpoints:
-            try:
-                response = self.session.get(f'{self.base_url}{endpoint}')
-                print(f"{endpoint}: HTTP {response.status_code}")
+            data = response.json()
+            print(f"Response type: {type(data)}")
 
-                if response.status_code == 200:
-                    data = response.json()
-                    print(f"Stats keys: {list(data.keys())}")
-                else:
-                    print(f"Failed: {response.text[:200]}")
-                    success = False
+            if not isinstance(data, dict):
+                print("Response is not a JSON object")
+                return False
 
-            except Exception as e:
-                print(f"Error: {e}")
-                success = False
+            if data.get('type') != 'FeatureCollection':
+                print(f"Expected 'FeatureCollection', got '{data.get('type')}'")
+                return False
 
-        return success
-    """
+            features = data.get('features', [])
+            print(f"Number of features: {len(features)}")
+
+            if len(features) == 0:
+                print("No regions found in database - this might be expected if no data has been loaded")
+                return True
+
+            # Test first feature
+            feature = features[0]
+            props = feature['properties']
+
+            print(f"Regions endpoint working correctly")
+            print(f"Sample region: {props.get('name', 'Unknown')}, {props.get('country', 'Unknown')}")
+            return True
+
+        except Exception as e:
+            print(f" Error testing regions: {e}")
+            return False
 
 
     def test_filtering(self):
@@ -173,7 +185,7 @@ class EuropeanMuseumAPITester:
 
         results = {
             'cities': self.test_museums_endpoint(),
-            #'statistics': self.test_statistics_endpoints(),
+            'regions': self.test_regions_endpoint(),
             'filtering': self.test_filtering()
         }
 

@@ -169,7 +169,7 @@ class RegionViewSet(viewsets.ReadOnlyModelViewSet):
 
         if country:
             queryset = queryset.filter(country=country)
-        if museum_type:
+        if region_type:
             queryset = queryset.filter(region_type=region_type)
 
         return queryset
@@ -180,9 +180,10 @@ class RegionViewSet(viewsets.ReadOnlyModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
+
     @action(detail=False, methods=['get'])
     def statistics(self, request):
-        """Get comprehensive regions statistics"""
+        #Get comprehensive regions statistics
         queryset = self.get_queryset()
 
         stats = {

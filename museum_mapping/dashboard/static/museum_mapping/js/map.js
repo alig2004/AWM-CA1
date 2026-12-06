@@ -40,89 +40,6 @@ console.log('Data layers initialized');
 let currentMuseums = [];
 let currentRegions = [];
 
-
-//following functions are all related to nearby api
-//nearby museums data
-let proximityMode = null;
-let searchMarker = null;
-let proximityLayer;
-
-//nearby museums function -> setting up map to be ready for click
-function setupProximitySearch(map) {
-    proximityLayer = L.layerGroup().addTo(map);
-
-    document.getElementById('nearby-museums').addEventListener('click', () => {
-        setProximityMode(map, 'nearest');
-    });
-    
-}
-
-//nearby museums function -> setting to proximity mode
-function setProximityMode(map, mode) {
-    console.log("setProximityMode");
-    proximityMode = proximityMode === mode ? null : mode;
-    map.getContainer().style.cursor = 'crosshair';
-    clearProximityResults(map);
-}
-
-//nearby museums function -> running search
-async function runProximitySearch(museum) {
-
-    if (!proximityMode) return;
-    // These coordinates come from the selected museum's existing API record.
-    const lat = Number(museum.properties.latitude);
-    const lng = Number(museum.properties.longitude);
-    const radiusKm = Number(500); //arbitrary number -> 500km from museum
-
-    clearProximityResults(map);
-    try {
-        //calling the api
-        const response = await fetch(`/api/museums/nearby/?lat=${lat}&lng=${lng}&distance=${radiusKm}`);
-
-        const data = await response.json();
-
-        searchMarker = L.marker([lat, lng]).addTo(map);
-        const museums = data.features;
-        const heading = `${museums.length} nearby museums to ${museum.properties.name}`;
-        showProximityResults(museums, heading);
-
-        museums.forEach((museum) => L.marker([
-            museum.coordinates.lat, museum.coordinates.lng
-        ]).addTo(proximityLayer));
-    } catch (error) {
-        console.log(error.message);
-    }
-}
-
-//nearby museums function -> showing data
-function showProximityResults(museums, heading) {
-    console.log("showProximitySearch");
-    const results = document.getElementById('nearby-results');
-
-    results.replaceChildren();
-
-    const title = document.createElement('strong');
-    title.textContent = heading;
-    results.append(title);
-    const list = document.createElement('ol');
-
-    museums.forEach((museums) => {
-        const item = document.createElement('li');
-        item.textContent = `${museums.properties.name}, ${museums.properties.country}`;
-        list.append(item);
-    });
-    results.append(list);
-}
-
-//nearby museums function -> dashboard of pre-existing data
-function clearProximityResults(map) {
-    console.log("clearProximityResults");
-    if (searchMarker) map.removeLayer(searchMarker);
-    proximityLayer?.clearLayers();
-    document.getElementById('nearby-results').replaceChildren();
-}
-
-
 // Utility functions
 function showLoading(show) {
     const loading = document.getElementById('loading');
@@ -142,15 +59,15 @@ function getMuseumColor(museumType) {
         "history": '#a695a4',
         "technology": '#5c0bc0' 
     };
-    return colors[museumType] || '#95a5a6';
+    return colors[museumType] || '#3dcbd5';
 }
 
 function getRegionColor(density) {
-    if (density > 500) return '#540707';
-    if (density > 200) return '#7b0909';
-    if (density > 100) return '#9c0d0d';
-    if (density > 50) return '#d41616';
-    return '#ff1717';
+    if (density > 500) return '#121111';
+    if (density > 200) return '#3a3737';
+    if (density > 100) return '#7a7373';
+    if (density > 50) return '#b5a9a9';
+    return '#d3c2c2';
 }
 
 function showFeatureInfo(properties, type) {
@@ -218,6 +135,48 @@ async function loadMuseums(filters = {}) {
     } catch (error) {
         console.error(' Error loading museums:', error);
         currentMuseums = [];
+        return [];
+    }
+}
+
+async function loadRegions(filters = {}) {
+    console.log('Loading regions with filters:', filters);
+    try {
+        const params = new URLSearchParams(filters);
+        const url = `/api/regions/?${params}`;
+        console.log('Fetching:', url);
+
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        console.log('Regions response:', data);
+
+        // Handle nested GeoJSON format
+        let features = [];
+        if (data && data.features) {
+            // Check if features is an array directly
+            if (Array.isArray(data.features)) {
+                features = data.features;
+            }
+            // Check if features is a nested GeoJSON with its own features array
+            else if (data.features.features && Array.isArray(data.features.features)) {
+                features = data.features.features;
+            }
+        } else if (Array.isArray(data)) {
+            features = data;
+        }
+
+        currentRegions = features;
+        displayRegions(features);
+        console.log(`Loaded ${features.length} regions`);
+
+        return features;
+    } catch (error) {
+        console.error('Error loading regions:', error);
+        currentRegions = [];
         return [];
     }
 }
@@ -309,7 +268,7 @@ function displayMuseums(museums) {
             });
 
             // Add event listeners
-            marker.on('mouseover', () => showFeatureInfo(props));
+            marker.on('mouseover', () => showFeatureInfo(props, 'museum'));
             marker.on('mouseout', hideFeatureInfo);
 
             museumsLayer.addLayer(marker);
@@ -323,9 +282,9 @@ function displayMuseums(museums) {
     console.log(` Successfully displayed ${displayed} museums`);
 }
 
-// Display functions - all museums
+// Display functions - all regions
 function displayRegions(regions) {
-    console.log('Displaying museums:', regions.length);
+    console.log('Displaying regions:', regions.length);
     regionsLayer.clearLayers();
 
     if (!Array.isArray(regions)) {
@@ -357,12 +316,12 @@ function displayRegions(regions) {
             }
 
             if (!geometry.coordinates) {
-                console.warn(`Invalid geometry for museum ${index}:`, region);
+                console.warn(`Invalid geometry for region ${index}:`, region);
                 return;
             }
 
             if (!props || !props.name) {
-                console.warn(`Invalid properties for museum ${index}:`, museum);
+                console.warn(`Invalid properties for region ${index}:`, museum);
                 return;
             }
 
@@ -403,7 +362,7 @@ function displayRegions(regions) {
             marker.bindPopup(popupContent);
 
             // Add event listeners
-            marker.on('mouseover', () => showFeatureInfo(props));
+            marker.on('mouseover', () => showFeatureInfo(props, 'region'));
             marker.on('mouseout', hideFeatureInfo);
 
             regionsLayer.addLayer(marker);
@@ -414,21 +373,24 @@ function displayRegions(regions) {
         }
     });
 
-    console.log(` Successfully displayed ${displayed} regions`);
+    console.log(`Successfully displayed ${displayed} regions`);
 }
 
 
 // Update summary
 function updateResultsSummary() {
-    console.log(' Updating summary...');
+    console.log('Updating summary...');
 
     const museumsCount = Array.isArray(currentMuseums) ? currentMuseums.length : 0;
+    const regionsCount = Array.isArray(currentRegions) ? currentRegions.length : 0;
 
     // Update counts
     const museumsCountEl = document.getElementById('museums-count');
+    const regionsCountEl = document.getElementById('regions-count');
     const totalVisEl = document.getElementById('total-visitors');
 
     if (museumsCountEl) museumsCountEl.textContent = museumsCount;
+    if (regionsCountEl) regionsCountEl.textContent = regionsCount;
 
     // Calculate total visitors
     let totalVisitors = 0;
@@ -444,43 +406,84 @@ function updateResultsSummary() {
         totalVisEl.textContent = totalVisitors.toLocaleString();
     }
 
-    console.log('Summary updated:', { museums: museumsCount, visitors: totalVisitors });
+    console.log('Summary updated:', { museums: museumsCount, regions: currentRegions, visitors: totalVisitors });
 }
 
 
 // Filter functions
 function getCurrentFilters() {
     const museumFilters = {};
+    const regionFilters = {};
 
-    // visitors filters
+
+    //museum filters
+    //visitors filters
     const museumVisMin = document.getElementById('visitor-min');
     const museumVisMax = document.getElementById('visitor-max');
 
     if (museumVisMin && museumVisMin.value) museumFilters.visitors_min = museumVisMin.value;
     if (museumVisMax && museumVisMax.value) museumFilters.visitors_max = museumVisMax.value;
 
-    // admission filters
+    //admission filters
     const museumAdmMin = document.getElementById('admission-min');
     const museumAdmMax = document.getElementById('admission-max');
 
     if (museumAdmMin && museumAdmMin.value) museumFilters.admission_min = museumAdmMin.value;
     if (museumAdmMax && museumAdmMax.value) museumFilters.admission_max = museumAdmMax.value;
 
-    // established filters
+    //established filters
     const museumEstMin = document.getElementById('established-min');
     const museumEstMax = document.getElementById('established-max');
 
     if (museumEstMin && museumEstMin.value) museumFilters.established_min = museumEstMin.value;
     if (museumEstMax && museumEstMax.value) museumFilters.established_max = museumEstMax.value;
 
-    // Category filters
+    //Category filters
     const city = document.getElementById('city-filter');
     const museumType = document.getElementById('museum-type-filter');
 
     if (city && city.value) museumFilters.city = city.value
     if (museumType && museumType.value) museumFilters.museum_type = museumType.value;
 
-    return { museums: museumFilters };
+
+    //region filters
+    //population filters
+    const regionPopMin = document.getElementById('population-min');
+    const regionPopMax = document.getElementById('population-max');
+
+    if (regionPopMin && regionPopMin.value) regionFilters.population_min = regionPopMin.value;
+    if (regionPopMax && regionPopMax.value) regionFilters.population_max = regionPopMax.value;
+
+    //population density filters
+    const regionDensMin = document.getElementById('density-min');
+    const regionDensMax = document.getElementById('density-max');
+
+    if (regionDensMin && regionDensMin.value) regionFilters.density_min = regionDensMin.value;
+    if (regionDensMax && regionDensMax.value) regionFilters.density_max = regionDensMax.value;
+
+    //area filters
+    const regionAreaMin = document.getElementById('area-min');
+    const regionAreaMax = document.getElementById('area-max');
+
+    if (regionAreaMin && regionAreaMin.value) regionFilters.area_min = regionAreaMin.value;
+    if (regionAreaMax && regionAreaMax.value) regionFilters.area_max = regionAreaMax.value;
+
+    //land-use filters
+    const regionAgriMin = document.getElementById('agricultural-min');
+    const regionForMin = document.getElementById('forest-min');
+    const regionUrbMin = document.getElementById('urban-min');
+
+    if (regionAgriMin && regionAgriMin.value) regionFilters.agri_min = regionAgriMin.value;
+    if (regionForMin && regionForMin.value) regionFilters.forest_min = regionForMin.value;
+    if (regionUrbMin && regionUrbMin.value) regionFilters.urban_min = regionUrbMin.value;
+
+    //category filters
+    const regionType = document.getElementById('region-type-filter');
+
+    if (regionType && regionType.value) regionFilters.region_type = regionType.value;
+
+
+    return { museums: museumFilters, regions: regionFilters };
 }
 
 async function applyFilters() {
@@ -492,7 +495,8 @@ async function applyFilters() {
         console.log('Filters to apply:', filters);
 
         await Promise.all([
-            loadMuseums(filters.museums)
+            loadMuseums(filters.museums),
+            loadRegions(filters.regions) 
         ]);
 
         updateResultsSummary();
@@ -515,7 +519,11 @@ function clearFilters() {
 
     // Reset defaults
     const museumVisMin = document.getElementById('museum-vis-min');
+    const regionPopMin = document.getElementById('region-pop-min');
+
     if (museumVisMin) museumVisMin.value = '0';
+    if (regionPopMin) regionPopMin.value = '0';
+
 
     // Reload data
     loadInitialData();
@@ -555,7 +563,8 @@ async function loadInitialData() {
 
     try {
         await Promise.all([
-            loadMuseums({})
+            loadMuseums({}),
+            loadRegions({})
         ]);
 
         updateResultsSummary();
@@ -600,5 +609,86 @@ document.addEventListener('DOMContentLoaded', function() {
     //set up for nearby museums
     setupProximitySearch(map);
 });
+
+//following functions are all related to nearby api
+//nearby museums data
+let proximityMode = null;
+let searchMarker = null;
+let proximityLayer;
+
+//nearby museums function -> setting up map to be ready for click
+function setupProximitySearch(map) {
+    proximityLayer = L.layerGroup().addTo(map);
+
+    document.getElementById('nearby-museums').addEventListener('click', () => {
+        setProximityMode(map, 'nearest');
+    });
+    
+}
+
+//nearby museums function -> setting to proximity mode
+function setProximityMode(map, mode) {
+    console.log("setProximityMode");
+    proximityMode = proximityMode === mode ? null : mode;
+    map.getContainer().style.cursor = 'crosshair';
+    clearProximityResults(map);
+}
+
+//nearby museums function -> running search
+async function runProximitySearch(museum) {
+
+    if (!proximityMode) return;
+    // These coordinates come from the selected museum's existing API record.
+    const lat = Number(museum.properties.latitude);
+    const lng = Number(museum.properties.longitude);
+    const radiusKm = Number(500); //arbitrary number -> 500km from museum
+
+    clearProximityResults(map);
+    try {
+        //calling the api
+        const response = await fetch(`/api/museums/nearby/?lat=${lat}&lng=${lng}&distance=${radiusKm}`);
+
+        const data = await response.json();
+
+        searchMarker = L.marker([lat, lng]).addTo(map);
+        const museums = data.features;
+        const heading = `${museums.length} nearby museums to ${museum.properties.name}`;
+        showProximityResults(museums, heading);
+
+        museums.forEach((museum) => L.marker([
+            museum.coordinates.lat, museum.coordinates.lng
+        ]).addTo(proximityLayer));
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+//nearby museums function -> showing data
+function showProximityResults(museums, heading) {
+    console.log("showProximitySearch");
+    const results = document.getElementById('nearby-results');
+
+    results.replaceChildren();
+
+    const title = document.createElement('strong');
+    title.textContent = heading;
+    results.append(title);
+    const list = document.createElement('ol');
+
+    museums.forEach((museums) => {
+        const item = document.createElement('li');
+        item.textContent = `${museums.properties.name}, ${museums.properties.country}`;
+        list.append(item);
+    });
+    results.append(list);
+}
+
+//nearby museums function -> dashboard of pre-existing data
+function clearProximityResults(map) {
+    console.log("clearProximityResults");
+    if (searchMarker) map.removeLayer(searchMarker);
+    proximityLayer?.clearLayers();
+    document.getElementById('nearby-results').replaceChildren();
+}
 
 console.log('Dashboard script loaded');
