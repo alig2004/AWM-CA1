@@ -349,14 +349,14 @@ function displayRegions(regions) {
                 <div>
                     <h6>${props.name}, ${props.country || 'Unknown'}</h6>
                     <p><strong>Type:</strong> ${props.region_type || 'Unknown'}</p>
-                    <p><strong>Area:</strong> ${props.area_km2 || 'Unknown'}km²</p>
+                    <p><strong>Area:</strong> ${props.area_km2.toFixed(0) || 'Unknown'}km²</p>
                     <p><strong>Total population:</strong> ${props.total_population || 'Unknown'}</p>
-                    <p><strong>Population density:</strong> ${props.population_density || 'Unknown'} people/km²</p>
+                    <p><strong>Population density:</strong> ${props.population_density.toFixed(0) || 'Unknown'} people/km²</p>
                     <div>
                         <h6>Land usage:</h6>
-                        <p><strong>Agricultural:</strong> ${props.agricultural_area_pct}%</p>
-                        <p><strong>Forest:</strong> ${props.forest_area_pct}%</p>
-                        <p><strong>Urban:</strong> ${props.urban_area_pct}%</p>
+                        <p><strong>Agricultural:</strong> ${props.agricultural_area_pct.toFixed(0)}%</p>
+                        <p><strong>Forest:</strong> ${props.forest_area_pct.toFixed(0)}%</p>
+                        <p><strong>Urban:</strong> ${props.urban_area_pct.toFixed(0)}%</p>
                     </div>
                 </div>
             `;

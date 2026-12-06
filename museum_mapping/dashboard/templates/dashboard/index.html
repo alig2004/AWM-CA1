@@ -29,73 +29,183 @@
                 </div>
 
                 <div class="filter-section">
-                    <h6>Visitor Filters</h6>
+                    <!--- Museum filters -->
                     <div class="mb-2">
-                        <label class="form-label">Museum Visitor Range</label>
-                        <div class="row">
-                            <div class="col-6">
-                                <input type="number" id="visitor-min" class="form-control form-control-sm" placeholder="Min" value="0">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target=".museum-filters" aria-expanded="false" aria-controls="museum-filter-visitors museum-filter-admission">Museum Filters</button>
+                        </div>
+                    </div>
+
+                    <div class="collapse museum-filters" id="museum-filters">
+                        <div class="filter-section">
+                            <h6>Visitor Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Museum Visitor Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" id="visitor-min" class="form-control form-control-sm" placeholder="Min" value="0" min="0">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="number" id="visitor-max" class="form-control form-control-sm" placeholder="Max" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h6>Admission Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Museum Admission Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" id="admission-min" class="form-control form-control-sm" placeholder="Min" value="0" min="0">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="number" id="admission-max" class="form-control form-control-sm" placeholder="Max" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h6>Establishment Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Museum Establishment Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" id="established-min" class="form-control form-control-sm" placeholder="Min" value="0" min="0">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="number" id="established-max" class="form-control form-control-sm" placeholder="Max" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h6>Category Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">City</label>
+                                <select id="city-filter" class="form-select form-selectlsm">
+                                    <option value="">All Cities</option>
+                                    {% for city in cities %}
+                                    <option value="{{ city }}">{{ city }}</option>
+                                    {% endfor %}
+                                </select>
                             </div>
 
-                            <div class="col-6">
-                                <input type="number" id="visitor-max" class="form-control form-control-sm" placeholder="Max">
+                            <div class="mb-2">
+                                <label class="form-label">Museum Type</label>
+                                <select id="museum-type-filter" class="form-select form-selectlsm">
+                                    <option value="">All types</option>
+                                    {% for museum_type in museum_types %}
+                                    <option value="{{ museum_type }}">{{ museum_type|title }}</option>
+                                    {% endfor %}
+                                </select>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="filter-section">
-                    <h6>Admission Filters</h6>
+                    <!--- Region Filters -->
                     <div class="mb-2">
-                        <label class="form-label">Museum Admission Range</label>
-                        <div class="row">
-                            <div class="col-6">
-                                <input type="number" id="admission-min" class="form-control form-control-sm" placeholder="Min" value="0">
-                            </div>
-
-                            <div class="col-6">
-                                <input type="number" id="admission-max" class="form-control form-control-sm" placeholder="Max">
-                            </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target=".region-filters" aria-expanded="false" aria-controls="museum-filters">Region Filters</button>
                         </div>
                     </div>
-                </div>
 
-                <div class="filter-section">
-                    <h6>Establishment Filters</h6>
-                    <div class="mb-2">
-                        <label class="form-label">Museum Establishment Range</label>
-                        <div class="row">
-                            <div class="col-6">
-                                <input type="number" id="established-min" class="form-control form-control-sm" placeholder="Min" value="0">
-                            </div>
+                    <div class="collapse region-filters" id="region-filters">
+                        <div class="filter-section">
+                            <h6>Population Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Region Population Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" id="population-min" class="form-control form-control-sm" placeholder="Min" value="0" min="0">
+                                    </div>
 
-                            <div class="col-6">
-                                <input type="number" id="established-max" class="form-control form-control-sm" placeholder="Max">
+                                    <div class="col-6">
+                                        <input type="number" id="population-max" class="form-control form-control-sm" placeholder="Max" min="0">
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="filter-section">
-                    <h6>Category Filters</h6>
-                    <div class="mb-2">
-                        <label class="form-label">City</label>
-                        <select id="city-filter" class="form-select form-selectlsm">
-                            <option value="">All Cities</option>
-                            {% for city in cities %}
-                            <option value="{{ city }}">{{ city }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
+                        <div class="filter-section">
+                            <h6>Population Density Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Region Population Density Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" id="density-min" class="form-control form-control-sm" placeholder="Min" value="0" min="0">
+                                    </div>
 
-                    <div class="mb-2">
-                        <label class="form-label">Museum Type</label>
-                        <select id="museum-type-filter" class="form-select form-selectlsm">
-                            <option value="">All types</option>
-                            {% for museum_type in museum_types %}
-                            <option value="{{ museum_type }}">{{ museum_type|title }}</option>
-                            {% endfor %}
-                        </select>
+                                    <div class="col-6">
+                                        <input type="number" id="density-max" class="form-control form-control-sm" placeholder="Max" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h6>Area Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Region Area Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" id="area-min" class="form-control form-control-sm" placeholder="Min" value="0" min="0">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="number" id="area-max" class="form-control form-control-sm" placeholder="Max" min="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h6>Land-Use Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Land-Use Minimums</label>
+                                <div class="col">
+                                    <div class="row">
+                                        <p>Agricultural</p>
+                                        <div class="col-6">
+                                            <input type="number" id="agricultural-min" class="form-control form-control-sm" placeholder="Min" min="0" max="100">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <p>Forest</p>
+                                        <div class="col-6">
+                                            <input type="number" id="forest-min" class="form-control form-control-sm" placeholder="Min" min="0" max="100">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <p>Urban</p>
+                                        <div class="col-6">
+                                            <input type="number" id="urban-min" class="form-control form-control-sm" placeholder="Min" min="0" max="100">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h6>Type Filters</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Region Type</label>
+                                <select id="region-type-filter" class="form-select form-selectlsm">
+                                    <option value="">All types</option>
+                                    {% for region_type in region_types %}
+                                    <option value="{{ region_type }}">{{ region_type|title }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
