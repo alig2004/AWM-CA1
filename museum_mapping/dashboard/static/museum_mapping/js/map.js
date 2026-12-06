@@ -294,6 +294,8 @@ function displayRegions(regions) {
 
     let displayed = 0;
 
+    console.log("before foreach")
+
     regions.forEach((region, index) => {
         try {
             let geometry = null;
@@ -352,20 +354,20 @@ function displayRegions(regions) {
                     <p><strong>Population density:</strong> ${props.population_density || 'Unknown'} people/km²</p>
                     <div>
                         <h6>Land usage:</h6>
-                        <p>&emsp<strong>Agricultural:</strong> ${props.agricultural_area_pct}%</p>
-                        <p>&emsp<strong>Forest:</strong> ${props.forest_area_pct}%</p>
-                        <p>&emsp<strong>Urban:</strong> ${props.urban_area_pct}%</p>
+                        <p><strong>Agricultural:</strong> ${props.agricultural_area_pct}%</p>
+                        <p><strong>Forest:</strong> ${props.forest_area_pct}%</p>
+                        <p><strong>Urban:</strong> ${props.urban_area_pct}%</p>
                     </div>
                 </div>
             `;
 
-            marker.bindPopup(popupContent);
+            layer.bindPopup(popupContent);
 
             // Add event listeners
-            marker.on('mouseover', () => showFeatureInfo(props, 'region'));
-            marker.on('mouseout', hideFeatureInfo);
+            layer.on('mouseover', () => showFeatureInfo(props, 'region'));
+            layer.on('mouseout', hideFeatureInfo);
 
-            regionsLayer.addLayer(marker);
+            regionsLayer.addLayer(layer);
             displayed++;
 
         } catch (error) {
