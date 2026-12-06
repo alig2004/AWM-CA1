@@ -102,10 +102,10 @@ class Command(BaseCommand):
                 geometry = self._generate_region_polygon(area, country)
 
                 region, created = Region.objects.get_or_create(
-                    region_code=code,
+                    name=name,
                     defaults={
-                        'name': name,
                         'country': country,
+                        'region_code': code,
                         'region_type': region_type,
                         'geometry': geometry,
                         'area_km2': area,
@@ -177,6 +177,8 @@ class Command(BaseCommand):
                     self.stdout.write(
                         self.style.ERROR(f"Error generating region {region_name}: {e}")
                     )
+
+        print(Region.objects.all())
 
         self.stdout.write(
             self.style.SUCCESS(

@@ -50,6 +50,8 @@ class Region(models.Model):
         #calculate centroid
         if self.geometry:
             self.centroid = self.geometry.centroid
+        
+        super().save(*args, **kwargs)
 
     @property
     def museums_count(self):
