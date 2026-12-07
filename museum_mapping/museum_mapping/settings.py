@@ -169,3 +169,9 @@ XWEATHER_CLIENT_ID = os.environ.get("XWEATHER_CLIENT_ID")
 XWEATHER_CLIENT_SECRET = os.environ.get("XWEATHER_CLIENT_SECRET")
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+
+#login settings
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
