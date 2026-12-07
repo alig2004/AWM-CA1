@@ -163,3 +163,9 @@ CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
+
+# weather api settings
+XWEATHER_CLIENT_ID = os.environ.get("WEATHER_CLIENT_ID")
+XWEATHER_CLIENT_SECRET = os.environ.get("WEATHER_CLIENT_SECRET")
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
