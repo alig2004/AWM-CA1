@@ -15,6 +15,9 @@ window.addEventListener('unhandledrejection', function(e) {
     }
 });
 
+//weather api url
+const WEATHER_URL = (lat, lng) => `api/museums/get_weather/?lat=${lat}&lng=${lng}/`;
+
 // Initialize map
 console.log('Initializing map...');
 const map = L.map('map').setView([54.5, 15.2], 4);
@@ -265,6 +268,11 @@ function displayMuseums(museums) {
             //setting up onClick for nearby museums function
             marker.on('click', () => {
                 if (proximityMode) runProximitySearch(museum);
+            });
+
+            //setting up onClick for weather function
+            marker.on('click', () => {
+                if (weatherMode) runWeatherSearch(museum);
             });
 
             // Add event listeners
@@ -610,6 +618,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     //set up for nearby museums
     setupProximitySearch(map);
+
+    //set up for museums weather
+    setupWeatherSearch(map);
 });
 
 //following functions are all related to nearby api
@@ -625,7 +636,6 @@ function setupProximitySearch(map) {
     document.getElementById('nearby-museums').addEventListener('click', () => {
         setProximityMode(map, 'nearest');
     });
-    
 }
 
 //nearby museums function -> setting to proximity mode
@@ -692,5 +702,100 @@ function clearProximityResults(map) {
     proximityLayer?.clearLayers();
     document.getElementById('nearby-results').replaceChildren();
 }
+
+
+//following functions are all related to weather api
+//weather data
+let weatherMode = null;
+let weatherMarker = null;
+let weatherLayer;
+
+//weather function -> setting up map to be ready for click
+function setupWeatherSearch(map) {
+    weatherLayer = L.layerGroup().addTo(map);
+
+    document.getElementById('weather-museums').addEventListener('click', () => {
+        setWeatherMode(map, 'weather');
+    });
+    
+}
+
+//nearby museums function -> setting to proximity mode
+function setWeatherMode(map, mode) {
+    console.log("setWeatherMode");
+    weatherMode = weatherMode === mode ? null : mode;
+    map.getContainer().style.cursor = 'crosshair';
+    clearWeatherResults(map);
+}
+
+//nearby museums function -> running search
+async function runWeatherSearch(museum) {
+    if (!weatherMode) return;
+    // These coordinates come from the selected museum's existing API record.
+    const lat = Number(museum.properties.latitude);
+    const lng = Number(museum.properties.longitude);
+
+    clearWeatherResults(map);
+    try {
+        //calling the api
+        const response = await fetch(WEATHER_URL(lat, lng));
+
+        const data = await response.json();
+
+        weatherMarker = L.marker([lat, lng]).addTo(map);
+
+        const heading = `Weather at ${museum.properties.name}`;
+        showWeatherResults(data, heading);
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+//nearby museums function -> showing data
+function showWeatherResults(weather, heading) {
+    console.log("showWeatherResults");
+    const results = document.getElementById('weather-results');
+
+    results.replaceChildren();
+
+    const iconUrl = `https://cdn.aerisapi.com/wxblox/icons/${encodeURIComponent(weather.icon)}`;
+    const description = escapeHtml(weather.weather);
+
+    const title = document.createElement('strong');
+    title.textContent = heading;
+    results.append(title);
+    
+    //adding the icon to results
+    const icon = document.createElement('img');
+    icon.src = iconUrl;
+    icon.alt = description;
+    results.append(icon);
+
+    //adding the weather type to results
+    const type = document.createElement('p');
+    type.textContent = description;
+    results.append(type);
+
+    //adding the temperature to results
+    const temp = document.createElement('p');
+    temp.textContent = `${Number(weather.temp).toFixed(1)}°C`;
+    results.append(temp);
+}
+
+//nearby museums function -> dashboard of pre-existing data
+function clearWeatherResults(map) {
+    console.log("clearWeatherResults");
+    if (weatherMarker) map.removeLayer(weatherMarker);
+    weatherLayer?.clearLayers();
+    document.getElementById('weather-results').replaceChildren();
+}
+
+
+// Text from external APIs is escaped before it is placed in popup HTML
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[character]));
+    }
 
 console.log('Dashboard script loaded');

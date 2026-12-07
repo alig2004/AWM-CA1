@@ -9,6 +9,16 @@ from museums.models import Museum
 from regions.models import Region
 from .serializers import MuseumSerializer, RegionSerializer
 
+#imports for weather
+import requests
+from django.conf import settings
+from django.http import JsonResponse
+
+#weather api URL
+WEATHERMAP_URL = "https://data.api.xweather.com/conditions/closest"
+
+
+
 class MuseumViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Museum.objects.all()
     serializer_class = MuseumSerializer
@@ -86,7 +96,7 @@ class MuseumViewSet(viewsets.ReadOnlyModelViewSet):
 
     @action(detail=False, methods=['get'])
     def nearby(self, request):
-        """Find cities near a point"""
+        """Find museums near a point"""
         lat = request.query_params.get('lat')
         lng = request.query_params.get('lng')
         distance_km = request.query_params.get('distance', 50)
@@ -115,6 +125,62 @@ class MuseumViewSet(viewsets.ReadOnlyModelViewSet):
                 {'error': 'Invalid coordinates or distance'},
                 status=status.HTTP_400_BAD_REQUEST
             )
+
+    #getting current weather for a museum
+    @action(detail=False, methods=['get'])
+    def get_weather(self, request):
+        """Getting current weather for a museum"""
+        lat = request.query_params.get('lat')
+        lng = request.query_params.get('lng')
+
+        if not lat or not lng:
+            return Response(
+                {'error': 'lat and lng parameters are required'},
+                status=400
+            )
+
+        client_id = getattr(settings, 'XWEATHER_CLIENT_ID', None)
+        client_secret = getattr(settings, 'XWEATHER_CLIENT_SECRET', None)
+
+        if not client_id or not client_secret:
+            return JsonResponse({'error': 'XWeather API credentials (XWEATHER_CLIENT_ID and XWEATHER_CLIENT_SECRET) are not configured'}, status=503)
+
+        params = {
+            'p': f"{lat},{lng}",
+            'client_id': client_id,
+            'client_secret': client_secret,
+            'units': 'metric',
+        }
+
+        try:
+            response = requests.get(WEATHERMAP_URL, params=params, timeout=5)
+            response.raise_for_status()
+            weather_data = response.json()
+
+            #api returns data nested inside response -> periods
+            period = weather_data['response'][0]['periods'][0]
+
+            result = {
+                'temp': period.get('tempC'),
+                'weather': period.get('weather'),
+                'icon': period.get('icon')
+            }
+
+            return JsonResponse(result)
+        except requests.exceptions.HTTPError as e:
+            status = e.response.status_code
+
+            if status == 401:
+                message = "XWeather rejected the API credentials"
+            else:
+                message = f"XWeather return HTTP {status}"
+            
+            return JsonResponse({'error': message}, status=502)
+        except requests.exceptions.RequestException:
+            return JsonResponse({'error': 'No response from XWeather'}, status=502)
+        except (KeyError, IndexError):
+            return JsonResponse({'error': 'Unexpected response format from XWeather'}, status=502)
+
 
 class RegionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Region.objects.all()
