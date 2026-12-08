@@ -276,3 +276,4 @@ Within the following screenshots, a database of 100 museums and 50 regions have 
 
 # Database schema
 <img width="765" height="343" alt="image" src="https://github.com/user-attachments/assets/52ad435f-5cdc-4d54-8607-e9fe21b14a0b" />
+<img width="763" height="407" alt="image" src="https://github.com/user-attachments/assets/e733536d-be1c-4d07-893a-587ffae06361" />
