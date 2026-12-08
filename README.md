@@ -16,13 +16,13 @@
 
 7. Add to database <br>
    There are three different ways to add to the database: <br>
-   1. Adding museums
+   1. Adding museums<br>
       `docker compose run --rm web python manage.py populate_museums --count [m]`<br>
       Where [m] is the number of museums to be added to the database
-   2. Adding regions
+   2. Adding regions<br>
       `docker compose run --rm web python manage.py populate_regions --count [r]`<br>
       Where [r] is the number of regions to be added to the database
-   3. Adding both
+   3. Adding both<br>
       `docker compose run --rm web python manage.py populate_all --museums [m] --regions [r]`<br>
       Where [m] is the number of museums to be added to the database and [r] is the number of regions
 
@@ -51,66 +51,117 @@ Leaflet<br>
 Django Environ<br>
 drf-spectacular<br>
 pytest<br>
+psycopg[binary]<br>
+django-environ<br>
+shapely<br>
+gunicorn<br>
+django-filter<br>
+django-cors-headers<br>
+django-extensions<br>
+requests<br>
+pytest-django<br>
+factory-boy<br>
+nginx<br>
 
 # Screenshots
-Within the following screenshots, a database of 100 museums has been loaded in. 21 of these are based of pre-input details from populate_museums.py, the other 79 are randomised.
+Within the following screenshots, a database of 100 museums and 50 regions have been loaded in:
+   Museums: 21 pre-input, 79 generated<br>
+   Regions: 47 pre-input, 3 generated<br>
 
 ## Dashboard
-### Upon first load
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/dcdd5abd-2dba-4e26-ba69-f309d23454d9" />
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/afbca2de-7de7-459f-842f-d65f87f3a6ce" />
+### Upon first load - Not logged in
+<img width="1901" height="911" alt="Screenshot 2026-12-08 205632" src="https://github.com/user-attachments/assets/abee4517-7994-47c8-b3d9-72dee827aec2" />
+<img width="1897" height="440" alt="image" src="https://github.com/user-attachments/assets/16e3a837-ceea-43a1-b909-da774b3fa109" />
+
+### Upon first load - Logged in
+<img width="1901" height="912" alt="image" src="https://github.com/user-attachments/assets/faa03496-65ca-4ea8-9980-d068f69e0f78" />
+<img width="1897" height="637" alt="image" src="https://github.com/user-attachments/assets/4125d5da-739f-4019-a75d-f6f35ac04ee7" />
 
 ### With OSM map toggled
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/34b2e1be-ed50-49a4-aa0b-6a64fe7c8306" />
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/6f0068ac-7271-41bd-875a-d9f5977ced79" />
+<img width="1395" height="747" alt="image" src="https://github.com/user-attachments/assets/e7156635-c03b-49ef-b5c3-ebdccfdc9ad5" />
 
-### Untoggling Map Layers - Show All Museums
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/b159af3a-ca71-4c9d-ad2b-dca56c190edf" />
+### Map Layers - Show All Museums and Show All Regions toggled
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/27f0c756-16c5-490b-951a-6ce653f0dd5b" />
+
+### Map Layers - Show All Museums toggled, Show All Regions untoggled
+<img width="1901" height="910" alt="image" src="https://github.com/user-attachments/assets/c9953ad9-ed6d-4e3e-8925-1bd4c33da446" />
+
+### Map Layers - Show All Regions toggled, Show All Regions toggled
+<img width="1897" height="910" alt="image" src="https://github.com/user-attachments/assets/656bf917-6968-46c9-ad12-f940a0678395" />
+
+### Map Layers - Show All Regions and Show All Regions untoggled
+<img width="1901" height="911" alt="image" src="https://github.com/user-attachments/assets/2783b10c-bf5e-4ff7-9542-d4c057888b5f" />
 
 ### Clicking on a museum
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/ddc0b15f-851a-44ed-8b64-d625132a8c64" />
+<img width="1397" height="750" alt="image" src="https://github.com/user-attachments/assets/c6fd9955-3981-4c5c-b600-94241c2c8f2f" />
+
+### Clicking on a region
+<img width="1393" height="747" alt="image" src="https://github.com/user-attachments/assets/03aef399-9457-4d37-877e-69404bb59ddd" />
+
 
 ## Filtering 
-### Filtering by visitor count
-#### Visitor count greater than 150,000
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/4f16ff54-4cb1-4df5-9551-ac09cfffcddd" />
+### Museum filters
 
-#### Visitor count less than 150,000
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/d3f0461a-6568-451f-9459-d702a03d0a42" />
+#### Filtering by visitor count
+##### Visitor count greater than 150,000
 
-#### Visitor count between 10,000 and 100,000
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/9591a51f-97b8-457a-afbd-b383bd835b58" />
+##### Visitor count less than 150,000
 
-### Filtering by admission price
-#### Admission greater than €15
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c6d6e058-d24c-48f9-90c2-089939cb9810" />
+##### Visitor count between 10,000 and 100,000
 
-#### Admission less than €15
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/3af426ce-64f4-418e-99ec-e092e73a2e29" />
+#### Filtering by admission price
+##### Admission greater than €15
 
-#### Admission between €5 and €15
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/6c3b0c17-232e-4812-b20d-5b51f2610629" />
+##### Admission less than €15
 
-### Filtering by year of establishment
-#### Established after 2000
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/badf8457-431f-4c69-9bd7-8ca8581c7797" />
+##### Admission between €5 and €15
 
-#### Established before 2000
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/658dab07-d5ce-4ee3-ba8b-051081183638" />
+#### Filtering by year of establishment
+##### Established after 2000
 
-#### Established between 1900 and 2000
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e23a24c0-abf3-475c-a6be-6cc32a8b75c7" />
+##### Established before 2000
 
-### Filtering by city - Dublin
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/061393fc-0fbd-4682-8b58-2031ffbee371" />
+##### Established between 1900 and 2000
 
-### Filtering by museum type - Natural History
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/210f0071-2fdc-47ed-979b-8d71bfeb849a" />
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/a2fb485b-ee7c-4754-80e0-d6938cbd1c09" />
+#### Filtering by city - Dublin
 
-### Spatial query - Museums nearby Famine Warhouse 1848
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/233863f0-10f0-4e13-bc93-d03ee5c323db" />
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/b258bcef-984b-4d9a-bfeb-c7f6843ff938" />
+#### Filtering by museum type - Natural History
+
+#### Spatial query - Museums nearby Famine Warhouse 1848
+
+#### Spatial query - Weather at Famine Warhouse 1848
+
+### Region filters
+
+#### Filtering by population count
+##### Population count greater than 
+
+##### Population count less than 
+
+##### Population count between  and 
+
+#### Filtering by population density
+##### Density greater than 
+
+##### Density less than 
+
+##### Density between 
+
+#### Filtering by area
+##### Area greater than
+
+##### Area less than
+
+##### Area between  and 
+
+#### Filtering by land-use
+##### Agricultural use greater than
+
+##### Forest use greater than
+
+##### Urban use greater than
+
+#### Filtering by region type - 
 
 # Issues and limitations
 1. Unable to read opening and closing hours <br>
