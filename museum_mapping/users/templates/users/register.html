@@ -8,10 +8,10 @@
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
-            <button class="btn btn_primary" type="submit">Register</button>
+            <button class="btn btn-sm btn-dark" type="submit">Register</button>
         </form>
 
-        <a class="btn btn-sm btn-dark" href="{% url 'login' %}">Log in</a>
+        <p><a class="link-opacity-100" href="{% url 'login' %}">Already have an account? Log in here!</a></p>
     </div>
 </div>
 {% endblock %}

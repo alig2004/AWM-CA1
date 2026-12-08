@@ -1,4 +1,4 @@
-{% extends 'users/base.html' %}
+{% extends 'dashboard/base.html' %}
 {% block title %}Sign in{% endblock %}
 {% block content %}
 
@@ -12,10 +12,10 @@
             {% csrf_token %}
             {{ form.as_p }}
             <input type="hidden" name="next" value="{{ next }}">
-            <button class="btn btn_primary" type="submit">Sign in</button>
+            <button class="btn btn-sm btn-dark" type="submit">Sign in</button>
         </form>
 
-        <a class="btn btn-sm btn-dark" href="{% url 'register' %}">Register</a>
+        <a class="link-opacity-100" href="{% url 'register' %}">Don't have an account? Register here!</a>
     </div>
 </div>
 {% endblock %}

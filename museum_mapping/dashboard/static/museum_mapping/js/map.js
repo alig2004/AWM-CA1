@@ -733,7 +733,7 @@ function setupWeatherSearch(map) {
     
 }
 
-//nearby museums function -> setting to proximity mode
+//weather function -> setting to proximity mode
 function setWeatherMode(map, mode) {
     console.log("setWeatherMode");
     weatherMode = weatherMode === mode ? null : mode;
@@ -741,7 +741,7 @@ function setWeatherMode(map, mode) {
     clearWeatherResults(map);
 }
 
-//nearby museums function -> running search
+//weather function -> running search
 async function runWeatherSearch(museum) {
     if (!weatherMode) return;
     // These coordinates come from the selected museum's existing API record.
@@ -764,7 +764,7 @@ async function runWeatherSearch(museum) {
     }
 }
 
-//nearby museums function -> showing data
+//weather function -> showing data
 function showWeatherResults(weather, heading) {
     console.log("showWeatherResults");
     const results = document.getElementById('weather-results');
@@ -777,6 +777,9 @@ function showWeatherResults(weather, heading) {
     const title = document.createElement('strong');
     title.textContent = heading;
     results.append(title);
+
+    const br = document.createElement('br');
+    results.append(br);
     
     //adding the icon to results
     const icon = document.createElement('img');
@@ -795,7 +798,7 @@ function showWeatherResults(weather, heading) {
     results.append(temp);
 }
 
-//nearby museums function -> dashboard of pre-existing data
+//weather function -> dashboard of pre-existing data
 function clearWeatherResults(map) {
     console.log("clearWeatherResults");
     if (weatherMarker) map.removeLayer(weatherMarker);
