@@ -35,8 +35,8 @@ const baseLayers = {
 L.control.layers(baseLayers).addTo(map);
 
 // Data layers
-let museumsLayer = L.layerGroup().addTo(map);
 let regionsLayer = L.layerGroup().addTo(map);
+let museumsLayer = L.layerGroup().addTo(map);
 console.log('Data layers initialized');
 
 // Current data
@@ -518,8 +518,8 @@ async function applyFilters() {
         console.log('Filters to apply:', filters);
 
         await Promise.all([
-            loadMuseums(filters.museums),
-            loadRegions(filters.regions) 
+            loadRegions(filters.regions),
+            loadMuseums(filters.museums)
         ]);
 
         updateResultsSummary();
@@ -586,8 +586,8 @@ async function loadInitialData() {
 
     try {
         await Promise.all([
-            loadMuseums({}),
-            loadRegions({})
+            loadRegions({}),
+            loadMuseums({})
         ]);
 
         updateResultsSummary();

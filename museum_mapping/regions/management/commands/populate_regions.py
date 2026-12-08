@@ -178,8 +178,6 @@ class Command(BaseCommand):
                         self.style.ERROR(f"Error generating region {region_name}: {e}")
                     )
 
-        print(Region.objects.all())
-
         self.stdout.write(
             self.style.SUCCESS(
                 f'\nRegion population complete!'
