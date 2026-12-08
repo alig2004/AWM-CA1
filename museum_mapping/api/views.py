@@ -229,9 +229,9 @@ class RegionViewSet(viewsets.ReadOnlyModelViewSet):
         if agri_min:
             queryset = queryset.filter(agricultural_area_pct__gte=agri_min)
         if forest_min:
-            queryset = queryset.filter(forest_area_pct__lte=forest_min)
+            queryset = queryset.filter(forest_area_pct__gte=forest_min)
         if urban_min:
-            queryset = queryset.filter(urban_area_pct__lte=urban_min)
+            queryset = queryset.filter(urban_area_pct__gte=urban_min)
 
         #category filters
         country = self.request.query_params.get('country')
