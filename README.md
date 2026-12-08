@@ -8,7 +8,7 @@
 4. Launch docker
 5. Build the container<br>
    `docker compose build`<br>
-   `docker compose up`
+   `docker compose up -d`
 6. Check that all aspects are running<br>
    `docker compose ps`<br>
    This should return something like the following:<br>
