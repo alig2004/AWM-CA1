@@ -5,23 +5,28 @@
    `git clone https://github.com/alig2004/AWM-CA1.git`
 2. Navigate to the clone
 3. Navigate into museums_mapping folder
-4. Launch docker
+4. Launch docker desktop
 5. Build the container<br>
    `docker compose build`<br>
    `docker compose up -d`
 6. Check that all aspects are running<br>
    `docker compose ps`<br>
    This should return something like the following:<br>
-   <img width="1890" height="147" alt="image" src="https://github.com/user-attachments/assets/1e69ba3a-12c1-43b3-bd17-38e2b705fe1a" />
+   <img width="1827" height="167" alt="Screenshot 2026-12-08 201052" src="https://github.com/user-attachments/assets/a7f41e7f-d651-4226-beee-ac2fe60291d8" />
 
 7. Add to database <br>
-   To add to the database the first time or add further entries:<br>
-   `docker compose run --rm web python manage.py populate_museums --count [c]`<br>
-     Where [c] is the number of museums to be added to the database
+   There are three different ways to add to the database: <br>
+   1. Adding museums
+      `docker compose run --rm web python manage.py populate_museums --count [m]`<br>
+      Where [m] is the number of museums to be added to the database
+   2. Adding regions
+      `docker compose run --rm web python manage.py populate_regions --count [r]`<br>
+      Where [r] is the number of regions to be added to the database
+   3. Adding both
+      `docker compose run --rm web python manage.py populate_all --museums [m] --regions [r]`<br>
+      Where [m] is the number of museums to be added to the database and [r] is the number of regions
 
-   To clear the database and re-add entries:<br>
-   `docker compose run --rm web python manage.py populate_museums --clear --count [c]`<br>
-     Where [c] is the number of museums to be added to the database
+   The `--clear` command can be added before the number of museums/regions in any of these commands to clear the existing items, while running without it will add new items on top of those already in the database.
    
 8. Launch the site<br>
    Open your browser and input the following URL:<br>
