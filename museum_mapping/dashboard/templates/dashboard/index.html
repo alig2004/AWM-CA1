@@ -3,8 +3,9 @@
 
 {% block title %}Dashboard - European Museums {% endblock %}
 
-{% block content%}
+{% block content %}
 <div class="container-fluid mt-3">
+    <form hidden aria-hidden="true">{% csrf_token %}</form>
     <div class="row">
         <div class="col-md-3">
             <div class="control-panel">
@@ -236,8 +237,12 @@
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-body text-center">
-                                <h5 class="card-title">Museums Displayed</h5>
-                                <h3 class="text-primary" id="museums-count">0</h3>
+                                <h3 class="card-title">Museums Data</h3>
+                                <h5>Museums Displayed</h5>
+                                <h5 class="text-primary" id="museums-count">0</h5>
+
+                                <h5>Total Visitors</h5>
+                                <h5 class="text-primary" id="total-visitors">0</h5>
                             </div>
                         </div>
                     </div>
@@ -245,14 +250,19 @@
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-body text-center">
-                                <h5 class="card-title">Total Visitors</h5>
-                                <h3 class="text-primary" id="total-visitors">0</h3>
+                                <h3 class="card-title">Regions Data</h3>
+                                <h5>Regions Displayed</h5>
+                                <h5 class="text-primary" id="regions-count">0</h5>
+
+                                <h5>Total Population</h5>
+                                <h5 class="text-primary" id="total-population">0</h5>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!--- Spatial queries -->
+                <!--- Spatial queries - Only visible to logged in users -->
+                {% if user.is_authenticated %}
                 <div class="row">
                     <div class="col-md-6">
                         <div class="card">
@@ -282,6 +292,7 @@
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </div>
     </div>

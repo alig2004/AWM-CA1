@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'regions',
     'api',
     'dashboard',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -174,4 +175,4 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 #login settings
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "/"
-LOGOUT_REDIRECT_URL = "/accounts/login/"
+LOGOUT_REDIRECT_URL = "/users/login/"

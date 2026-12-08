@@ -398,12 +398,14 @@ function updateResultsSummary() {
     const museumsCountEl = document.getElementById('museums-count');
     const regionsCountEl = document.getElementById('regions-count');
     const totalVisEl = document.getElementById('total-visitors');
+    const totalPopEl = document.getElementById('total-population');
 
     if (museumsCountEl) museumsCountEl.textContent = museumsCount;
     if (regionsCountEl) regionsCountEl.textContent = regionsCount;
 
-    // Calculate total visitors
+    // Calculate total visitors and total population
     let totalVisitors = 0;
+    let totalPopulation = 0;
 
     if (Array.isArray(currentMuseums)) {
         totalVisitors += currentMuseums.reduce((sum, museum) => {
@@ -412,11 +414,22 @@ function updateResultsSummary() {
         }, 0);
     }
 
+    if (Array.isArray(currentRegions)) {
+        totalPopulation += currentRegions.reduce((sum, region) => {
+            const props = region.properties || region;
+            return sum + (props.total_population || 0);
+        }, 0);
+    }
+
     if (totalVisEl) {
         totalVisEl.textContent = totalVisitors.toLocaleString();
     }
 
-    console.log('Summary updated:', { museums: museumsCount, regions: currentRegions, visitors: totalVisitors });
+    if (totalPopEl) {
+        totalPopEl.textContent = totalPopulation.toLocaleString();
+    }
+
+    console.log('Summary updated:', { museums: museumsCount, regions: currentRegions, visitors: totalVisitors, population: totalPopulation });
 }
 
 

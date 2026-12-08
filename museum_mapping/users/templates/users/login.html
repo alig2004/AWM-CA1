@@ -1,4 +1,4 @@
-{% extends 'dashboard/base.html' %}
+{% extends 'users/base.html' %}
 {% block title %}Sign in{% endblock %}
 {% block content %}
 
@@ -14,6 +14,8 @@
             <input type="hidden" name="next" value="{{ next }}">
             <button class="btn btn_primary" type="submit">Sign in</button>
         </form>
+
+        <a class="btn btn-sm btn-dark" href="{% url 'register' %}">Register</a>
     </div>
 </div>
 {% endblock %}

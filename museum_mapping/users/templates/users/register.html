@@ -1,0 +1,17 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<div class="card mx-auto" style="max-width: 32rem;">
+    <div class="card-body">
+        <h1 class="h3">Register</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn_primary" type="submit">Register</button>
+        </form>
+
+        <a class="btn btn-sm btn-dark" href="{% url 'login' %}">Log in</a>
+    </div>
+</div>
+{% endblock %}

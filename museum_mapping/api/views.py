@@ -18,6 +18,8 @@ from django.http import JsonResponse
 WEATHERMAP_URL = "https://data.api.xweather.com/conditions/closest"
 
 
+#authentication imports
+from users.security import api_login_required
 
 class MuseumViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Museum.objects.all()
@@ -95,6 +97,7 @@ class MuseumViewSet(viewsets.ReadOnlyModelViewSet):
         return Response(stats)
 
     @action(detail=False, methods=['get'])
+    @api_login_required
     def nearby(self, request):
         """Find museums near a point"""
         lat = request.query_params.get('lat')
@@ -128,6 +131,7 @@ class MuseumViewSet(viewsets.ReadOnlyModelViewSet):
 
     #getting current weather for a museum
     @action(detail=False, methods=['get'])
+    @api_login_required
     def get_weather(self, request):
         """Getting current weather for a museum"""
         lat = request.query_params.get('lat')

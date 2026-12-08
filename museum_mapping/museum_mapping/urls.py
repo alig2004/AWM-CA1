@@ -22,6 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('api.urls')),
     path('', include('dashboard.urls')),
-    path('accounts/login/', auth_views.LoginView.as_view(template_name="dashboard/registration/login.html"), name="login"),
-    path('accounts/logout/', auth_views.LogoutView.as_view(), name="logout"),
+    path('users/', include('users.urls')),
 ]

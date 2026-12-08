@@ -1,0 +1,13 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Register Complete{% endblock %}
+{% block content %}
+
+<div class="card mx-auto" style="max-width: 32rem;">
+    <div class="card-body">
+        <h1 class="h3">Registration Complete</h1>
+        <p>Registration complete! You can now log in.</p>
+
+        <a class="btn btn-sm btn-dark" href="{% url 'login' %}">Log in</a>
+    </div>
+</div>
+{% endblock %}
