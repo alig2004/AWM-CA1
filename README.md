@@ -101,37 +101,66 @@ Within the following screenshots, a database of 100 museums and 50 regions have 
 
 ## Filtering 
 ### Museum filters
+<img width="382" height="907" alt="image" src="https://github.com/user-attachments/assets/578404bf-425e-4773-b56c-f384d3b7d6f1" />
 
 #### Filtering by visitor count
 ##### Visitor count greater than 150,000
+<img width="1900" height="911" alt="image" src="https://github.com/user-attachments/assets/e5694355-497e-4b52-9c9c-0dfee1c49291" />
+<img width="1901" height="908" alt="image" src="https://github.com/user-attachments/assets/f9bcc5af-653b-44c8-bfa2-ac04e0c3ca05" />
 
 ##### Visitor count less than 150,000
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/49096b52-534c-4a4b-8d01-79538c33b848" />
+<img width="1897" height="910" alt="image" src="https://github.com/user-attachments/assets/5f6cd06e-962a-40ad-b8f4-3e1cb1b3c28a" />
 
 ##### Visitor count between 10,000 and 100,000
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/104b7d34-e92c-4cd8-8364-a2783e28e0ac" />
+<img width="1901" height="910" alt="image" src="https://github.com/user-attachments/assets/b967ad1b-b3b6-49e4-8c15-a24bff547238" />
 
 #### Filtering by admission price
 ##### Admission greater than €15
+<img width="1900" height="911" alt="image" src="https://github.com/user-attachments/assets/1ce47975-e424-4e75-9113-142927152525" />
+<img width="1897" height="908" alt="image" src="https://github.com/user-attachments/assets/08e705bd-62cf-48c5-b50a-eb963c1383e5" />
 
 ##### Admission less than €15
+<img width="1900" height="907" alt="image" src="https://github.com/user-attachments/assets/31923b98-f913-4c97-9bb9-39730801dd47" />
+<img width="1900" height="908" alt="image" src="https://github.com/user-attachments/assets/a7661b9f-d53f-45f6-b91d-c2f7a5a89600" />
 
 ##### Admission between €5 and €15
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/bcd13656-a7e3-4de7-88a9-213b8befd269" />
+<img width="1901" height="910" alt="image" src="https://github.com/user-attachments/assets/b1224ff9-87b3-4aa8-9479-90e4913b1381" />
 
 #### Filtering by year of establishment
 ##### Established after 2000
+<img width="1900" height="910" alt="image" src="https://github.com/user-attachments/assets/3ddaf320-a103-4889-8678-6a769e0344db" />
+<img width="1896" height="910" alt="image" src="https://github.com/user-attachments/assets/2a01833e-ff81-4081-bc0d-5672f962a775" />
 
 ##### Established before 2000
+<img width="1900" height="910" alt="image" src="https://github.com/user-attachments/assets/05521148-6518-41f4-8d61-a522861b7c38" />
+<img width="1901" height="905" alt="image" src="https://github.com/user-attachments/assets/ca147fba-2e5d-4be6-a383-55ddc09be3b4" />
 
 ##### Established between 1900 and 2000
+<img width="1897" height="911" alt="image" src="https://github.com/user-attachments/assets/13066688-f541-4760-8ddb-ffafb7d9ae8f" />
+<img width="1897" height="908" alt="image" src="https://github.com/user-attachments/assets/fe2cc1ed-06fd-46bd-aa26-48ebcc425087" />
 
 #### Filtering by city - Dublin
+<img width="1900" height="910" alt="image" src="https://github.com/user-attachments/assets/02425f24-d53e-4fb5-af1d-00f8b3df658c" />
+<img width="1897" height="908" alt="image" src="https://github.com/user-attachments/assets/340520a2-4531-452c-842e-1d179a21a2b0" />
 
 #### Filtering by museum type - Natural History
+<img width="1900" height="911" alt="image" src="https://github.com/user-attachments/assets/a51b0f06-ca17-4388-b790-415f8d9d17eb" />
+<img width="1897" height="910" alt="image" src="https://github.com/user-attachments/assets/a5933a6d-d9d6-4341-b3c3-0d8aa74917bb" />
 
-#### Spatial query - Museums nearby Famine Warhouse 1848
+#### Spatial query - Museums nearby Arklow Heritage Museum
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/9e2a69c8-6019-488d-8aaf-f6798eff9f99" />
+<img width="1901" height="911" alt="image" src="https://github.com/user-attachments/assets/828c40c7-4d85-462a-9c46-da33811b3d6c" />
 
-#### Spatial query - Weather at Famine Warhouse 1848
+#### Spatial query - Weather at Arklow Heritage Museum
+<img width="1897" height="910" alt="image" src="https://github.com/user-attachments/assets/124d6901-cf9c-4164-858b-c582045d2e63" />
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/9cac6cb1-2ca2-4762-bc5f-70bf50a77168" />
 
 ### Region filters
+<img width="367" height="602" alt="image" src="https://github.com/user-attachments/assets/e7f3b997-6b6f-4365-b0f1-79be19460e25" />
+<img width="373" height="600" alt="image" src="https://github.com/user-attachments/assets/e10c0554-e3d0-4246-b8b1-3317a3e7145a" />
 
 #### Filtering by population count
 ##### Population count greater than 
